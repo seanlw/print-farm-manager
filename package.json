@@ -32,10 +32,10 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
-    "axios": "^1.20.0",
-    "basic-ftp": "^6.2.3",
+    "axios": "^1.21.1",
+    "basic-ftp": "^6.2.6",
     "better-sqlite3": "^9.6.0",
-    "concurrently": "^10.0.6",
+    "concurrently": "^10.0.7",
     "express": "^5.3.0",
     "form-data": "^4.0.5",
     "heatshrink-ts": "^0.1.0",
@@ -43,13 +43,13 @@
     "jszip": "^3.10.2",
     "mqtt": "^5.16.1",
     "multer": "^2.5.0",
-    "pako": "^3.0.2",
-    "papaparse": "^5.7.0",
+    "pako": "^3.0.3",
+    "papaparse": "^5.7.1",
     "sdcp": "^0.5.4"
   },
   "devDependencies": {
     "jest": "^30.5.2",
     "patch-package": "^8.0.1",
-    "supertest": "^7.3.1"
+    "supertest": "^7.3.2"
   }
 }

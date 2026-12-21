@@ -44,7 +44,7 @@
     "mqtt": "^5.16.1",
     "multer": "^2.5.0",
     "pako": "^3.0.2",
-    "papaparse": "^5.7.0",
+    "papaparse": "^5.7.1",
     "sdcp": "^0.5.4"
   },
   "devDependencies": {

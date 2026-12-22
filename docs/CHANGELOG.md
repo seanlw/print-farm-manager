@@ -2,6 +2,17 @@
 
 ---
 
+## 2026-12-22: ws 8.21.3 to 8.23.4 in the client lockfile (security advisory)
+
+`npm audit` in `client/` reported a high-severity advisory on `ws` 8.21.3 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong responses), fixed from 8.22.3. Dependabot had already updated the root lockfile's `ws` (#64), but opened nothing for the client, where `ws` is not a direct dependency: it comes in only through `happy-dom`, the DOM the client test suite runs in. `happy-dom` asks for `ws ^8.21.0`, so this is a lockfile-only update with no `package.json` change and one `ws` version left in the client tree.
+
+Practical exposure was nil: `ws` is a dev dependency used only while the Vitest suite runs, never opens a server, and is not part of the built client or the production Docker image. The update closes the advisory and leaves `npm audit` in `client/` clean.
+
+### Changes
+- `client/package-lock.json`: `ws` 8.21.3 to 8.23.4 (version, resolved URL, integrity hash only).
+
+Verified: a clean `npm ci` from the lockfile works and leaves it unchanged, `npm ls ws` shows a single 8.23.4, `npm audit` in `client/` reports no vulnerabilities, and the full suite (server and client) passes in the Docker dev container. Not applicable to hardware: test-only dependency.
+
 ## 2026-10-10: Dashboard "Awaiting" status label in title case
 
 The Dashboard's fleet status chips read "3 Printing", "2 Idle", "1 Error", and then "1 AWAITING" in capitals, and a held printer's cell tooltip read "MK4S_04: AWAITING" next to "MK4S_01: Printing". Before translation support the page printed raw status codes, so every chip was in capitals; the i18n change (2026-07-06) switched the others to the title-case status labels and kept this one as a literal "AWAITING". Noticed while retaking the README screenshots.

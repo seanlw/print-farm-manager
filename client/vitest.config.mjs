@@ -1,5 +1,5 @@
 import { defineConfig, mergeConfig } from 'vitest/config';
-import viteConfig from './vite.config.js';
+import viteConfig from './vite.config.mjs';
 
 // Pin the timezone before any test worker starts, so date formatting assertions do not
 // depend on the machine (or CI runner) the suite happens to run on.

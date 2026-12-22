@@ -2,6 +2,18 @@
 
 ---
 
+## 2026-12-22: Vite and Vitest configs renamed to .mjs
+
+Vite 8.4 (#66) started printing a warning every time the dev server starts: the config "uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite", because `client/vite.config.js` is written as an ES module while `client/package.json` has no `"type": "module"`, so a `.js` file there counts as CommonJS. Vitest printed the same warning for `client/vitest.config.js` on every test run. Nothing is broken yet, but the native loader would refuse these files once it becomes the default. Both files are now `.mjs`, which marks them as ES modules without changing how any other file in `client/` is loaded. Their contents are unchanged apart from the Vitest config's import of the Vite config. Noticed while rebuilding the dev container after the December Dependabot merges.
+
+### Changes
+- `client/vite.config.js` renamed to `client/vite.config.mjs` (no content change).
+- `client/vitest.config.js` renamed to `client/vitest.config.mjs`; it imports `./vite.config.mjs`.
+- `client/tests/format.test.js`, `docker-compose.yml`: comments name the new file.
+- `docs/web-app.md`: file table and settings table name the new files.
+
+Verified in the Docker dev image: `vite build`, the Vite dev server and `vitest run` start with no warning, the dev server still binds the container network when `VITE_DOCKER_HOST` is set and still proxies `/api`, and the full suite (server and client) passes. Not applicable to hardware: build tooling only.
+
 ## 2026-12-22: ws 8.21.3 to 8.23.4 in the client lockfile (security advisory)
 
 `npm audit` in `client/` reported a high-severity advisory on `ws` 8.21.3 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong responses), fixed from 8.22.3. Dependabot had already updated the root lockfile's `ws` (#64), but opened nothing for the client, where `ws` is not a direct dependency: it comes in only through `happy-dom`, the DOM the client test suite runs in. `happy-dom` asks for `ws ^8.21.0`, so this is a lockfile-only update with no `package.json` change and one `ws` version left in the client tree.

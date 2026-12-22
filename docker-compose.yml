@@ -35,7 +35,7 @@ services:
       # is slightly more CPU but reliable on every host OS.
       - CHOKIDAR_USEPOLLING=true
       # Makes Vite bind 0.0.0.0 instead of localhost-only, so :5173 is reachable
-      # through Docker's port publishing (see client/vite.config.js).
+      # through Docker's port publishing (see client/vite.config.mjs).
       - VITE_DOCKER_HOST=1
     volumes:
       - .:/app

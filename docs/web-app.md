@@ -37,8 +37,8 @@ The React single-page application served by Vite. In development, Vite runs on p
 | `client/src/scheduleDirty.js` | `scheduleDirty` window event helper, fired when an estimate changes |
 | `client/src/components/PollTimer.jsx` | Shared circular refresh-countdown ring used by Fleet and Dashboard |
 | `client/index.html` | HTML shell with dark background baseline CSS |
-| `client/vitest.config.js` | Vitest config: merges `vite.config.js`, includes `tests/**/*.test.{js,jsx}`, pins `TZ=UTC` |
-| `client/vite.config.js` | Vite config — port 5173, `/api` proxy to 3000 |
+| `client/vitest.config.mjs` | Vitest config: merges `vite.config.mjs`, includes `tests/**/*.test.{js,jsx}`, pins `TZ=UTC` |
+| `client/vite.config.mjs` | Vite config: port 5173, `/api` proxy to 3000 |
 
 ## Layout
 
@@ -456,8 +456,8 @@ Shared display logic that does not need React belongs in `client/src/lib/` with 
 
 | Setting | Value | Location |
 |---|---|---|
-| Dev server port | 5173 | `client/vite.config.js` |
-| API proxy target | `http://localhost:3000` | `client/vite.config.js` |
+| Dev server port | 5173 | `client/vite.config.mjs` |
+| API proxy target | `http://localhost:3000` | `client/vite.config.mjs` |
 
 ## Dependencies
 

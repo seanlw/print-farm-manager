@@ -29,7 +29,7 @@ const t = (key, opts) => (opts ? `${key}|${JSON.stringify(opts)}` : key);
 // version. Normalize any whitespace so the tests do not depend on the Node build.
 const norm = (s) => s.replace(/\s/g, ' ');
 
-// vitest.config.js pins TZ=UTC, so these instants format identically everywhere.
+// vitest.config.mjs pins TZ=UTC, so these instants format identically everywhere.
 const SEP_19_2026_1504 = Date.UTC(2026, 8, 19, 15, 4, 5);
 
 describe('EMPTY_PLACEHOLDER', () => {

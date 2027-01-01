@@ -32,8 +32,8 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
-    "axios": "^1.22.0",
-    "basic-ftp": "^6.2.6",
+    "axios": "^1.23.0",
+    "basic-ftp": "^6.2.8",
     "better-sqlite3": "^9.6.0",
     "concurrently": "^10.1.0",
     "express": "^5.3.0",
@@ -41,7 +41,7 @@
     "heatshrink-ts": "^0.1.0",
     "helmet": "^8.3.0",
     "jszip": "^3.10.2",
-    "mqtt": "^5.18.0",
+    "mqtt": "^5.18.1",
     "multer": "^2.5.0",
     "pako": "^3.0.3",
     "papaparse": "^5.7.2",
